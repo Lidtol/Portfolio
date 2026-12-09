@@ -1,5 +1,5 @@
 /* ==========================================================
-   Estilos – Portfolio de Lidia María Espinar Tolstova
+   Estilos – Portfolio de Lidtol
    Dirección «Noche cereza»: fondo oscuro, serif elegante
    y acentos en rojo cereza.
    ========================================================== */
@@ -45,6 +45,10 @@ html {
 }
 
 body {
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--fondo);
   color: var(--texto);
@@ -88,6 +92,7 @@ ol {
 }
 
 .contenedor {
+  width: 100%;
   max-width: var(--ancho);
   margin-inline: auto;
   padding-inline: var(--margen);
@@ -162,6 +167,7 @@ ol {
   text-decoration: none;
 }
 
+.menu a[aria-current="page"],
 .menu a:hover {
   color: var(--cereza);
 }
@@ -363,60 +369,165 @@ ol {
   font-size: clamp(2.5rem, 5vw, 4rem);
 }
 
-.proyectos {
-  margin-top: 2.25rem;
-  border-top: 1px solid var(--borde);
+.notas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 2.75rem 2rem;
+  margin-top: 3rem;
 }
 
-.proyecto {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2.5rem;
-  align-items: baseline;
-  padding: 2.25rem 1rem;
-  border-bottom: 1px solid var(--borde);
-  transition: background-color 0.2s ease;
-}
+.nota {
+  --papel: #f2a7b5;
+  --giro: -1.5deg;
 
-.proyecto:hover {
-  background: var(--superficie-hover);
-}
-
-.numero {
-  flex: 0 0 3.5rem;
-  color: var(--cereza);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.5rem;
-}
-
-.proyecto-texto {
-  flex: 999 1 26rem;
-  min-width: 0;
-}
-
-.proyecto-texto h3 {
-  margin: 0;
-  font-size: 2.125rem;
-}
-
-.proyecto-texto p {
-  max-width: 39rem;
-  margin: 0.625rem 0 0;
-  color: var(--texto-suave);
-}
-
-.proyecto-datos {
-  flex: 1 1 12.5rem;
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  font-size: 0.9375rem;
+  min-height: 17rem;
+  padding: 2.25rem 1.75rem 1.5rem;
+  border-radius: 2px 2px 1.5rem 2px;
+  background: var(--papel);
+  color: var(--tinta-boton);
+  box-shadow: 0 1rem 2rem rgb(0 0 0 / 45%);
+  transform: rotate(var(--giro));
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.proyecto-datos p {
+.nota:nth-child(3n + 2) {
+  --papel: #f3eae6;
+  --giro: 1deg;
+}
+
+.nota:nth-child(3n) {
+  --papel: #ff8a9d;
+  --giro: 2deg;
+}
+
+.nota:nth-child(even) {
+  --giro: 1.25deg;
+}
+
+.nota-nueva {
+  overflow-wrap: anywhere;
+  animation: nota-pega 0.4s ease-out;
+}
+
+@keyframes nota-pega {
+  from {
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nota-nueva {
+    animation: none;
+  }
+}
+
+/* Tira de celo */
+.nota::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.625rem;
+  background: rgb(255 255 255 / 32%);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.nota:hover,
+.nota:focus-within {
+  z-index: 1;
+  box-shadow: 0 1.75rem 2.75rem rgb(0 0 0 / 60%);
+  transform: translateY(-0.5rem) rotate(0deg);
+}
+
+.nota h3 {
   margin: 0;
-  color: var(--texto-tenue);
+  font-size: 1.75rem;
+}
+
+.nota a {
+  color: inherit;
+}
+
+.nota h3 a {
+  text-decoration: none;
+}
+
+/* Toda la nota es pulsable */
+.nota h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.nota h3 a:focus-visible {
+  outline: none;
+}
+
+.nota h3 a:focus-visible::after {
+  outline: 3px solid var(--texto);
+  outline-offset: 4px;
+}
+
+.nota p {
+  margin: 0.75rem 0 0;
+  line-height: 1.5;
+}
+
+.nota .nota-tecnologias {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.nota .nota-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.nota:hover .nota-pie span {
+  text-decoration: underline;
+}
+
+.nota-demo {
+  position: relative;
+  z-index: 1;
+  padding: 0.375rem 1rem;
+  border: 1px solid;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.nota .nota-demo:hover {
+  background: var(--tinta-boton);
+  color: var(--texto);
+}
+
+.nota .nota-demo:focus-visible {
+  outline-color: var(--tinta-boton);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nota {
+    transition: none;
+  }
+
+  .nota:hover,
+  .nota:focus-within {
+    transform: rotate(var(--giro));
+  }
 }
 
 /* ---------- Contacto ---------- */
@@ -446,6 +557,61 @@ ol {
   text-decoration-color: var(--cereza);
   text-underline-offset: 0.3em;
   overflow-wrap: anywhere;
+}
+
+/* ---------- Vistas (solo con JavaScript) ---------- */
+@media screen {
+  .con-vistas .vista:not(.activa) {
+    display: none;
+  }
+
+  .con-vistas .bloque {
+    padding-top: 4rem;
+  }
+
+  .con-vistas .contacto {
+    border-top: 0;
+  }
+}
+
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+main {
+  view-transition-name: contenido;
+}
+
+/* La vista que sale se desvanece; la que entra sube suavemente. */
+::view-transition-group(contenido) {
+  animation: none;
+}
+
+::view-transition-old(contenido) {
+  animation: vista-sale 0.2s ease-in both;
+}
+
+::view-transition-new(contenido) {
+  animation: vista-entra 0.45s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes vista-sale {
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes vista-entra {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
 }
 
 /* ---------- Pie ---------- */
