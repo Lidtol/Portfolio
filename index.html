@@ -3,115 +3,181 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portfolio de Lidia María Espinar Tolstova</title>
+    <title>Lidia María Espinar Tolstova · Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Lidia María Espinar Tolstova, estudiante de Desarrollo de Aplicaciones Web: proyectos, competencias y contacto."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#141015" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Lidia María Espinar Tolstova</h1>
-      <p>Estudiante de DAW</p>
-      <p>
-        <a href="https://github.com/Lidtol/Portfolio"
-          >Repositorio del portfolio</a
-        >
-      </p>
-    </header>
-    <section id="sobre-mi">
-      <h2>Sobre mí</h2>
-      <p>
-        Soy Lidia María Espinar Tolstova, estudiante de Desarrollo de
-        Aplicaciones Web (DAW). Me interesa el desarrollo front-end y back-end,
-        y estoy construyendo este portfolio para mostrar proyectos y prácticas
-        realizadas durante mis estudios.
-      </p>
-    </section>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-    <section id="competencias">
-      <h2>Competencias</h2>
-      <p>
-        Estudio el ciclo superior de DAW y tengo un grado medio de informática.
-        Estas son las tecnologías y herramientas con las que trabajo:
-      </p>
-      <ul>
+    <header class="cabecera contenedor">
+      <a class="marca" href="#inicio" aria-label="Lidtol, ir al inicio">
+        <svg
+          class="gato"
+          width="34"
+          height="28"
+          viewBox="0 0 34 28"
+          aria-hidden="true"
+        >
+          <path d="M3 26V4l9 8h10l9-8v22" />
+          <circle cx="12" cy="18" r="1.6" />
+          <path d="M20 18h4" />
+        </svg>
+        <span>LIDTOL</span>
+      </a>
+      <nav aria-label="Secciones">
+        <ul class="menu">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#competencias">Competencias</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section id="inicio" class="portada contenedor">
+        <p class="etiqueta">
+          <span class="punto" aria-hidden="true"></span>Estudiante de DAW ·
+          portfolio en construcción
+        </p>
+        <h1>Lidia María<br /><em>Espinar</em> Tolstova</h1>
+        <p class="entradilla">
+          Front-end con buen gusto, back-end con paciencia. Proyectos y
+          prácticas del ciclo de Desarrollo de Aplicaciones Web.
+        </p>
+        <p class="acciones">
+          <a class="boton boton-principal" href="#proyectos">Ver mi trabajo</a>
+          <a class="boton boton-secundario" href="https://github.com/Lidtol"
+            >GitHub</a
+          >
+        </p>
+      </section>
+
+      <ul class="cinta">
         <li>HTML5</li>
         <li>CSS3</li>
         <li>JavaScript</li>
-        <li>Git y GitHub</li>
-        <li>SQL y bases de datos</li>
         <li>PHP</li>
         <li>Java</li>
+        <li>SQL</li>
+        <li>Git</li>
       </ul>
-    </section>
 
-    <section id="proyectos">
-      <h2>Proyectos</h2>
-      <article aria-labelledby="proyecto-portfolio">
-        <h3 id="proyecto-portfolio">
-          Portfolio de Lidia María Espinar Tolstova
-        </h3>
-        <p>
-          Portfolio personal creado para presentar mi formación, experiencia y
-          trabajos realizados durante el ciclo de Desarrollo de Aplicaciones
-          Web.
-        </p>
-        <p><strong>Tecnologías empleadas:</strong> HTML5 semántico.</p>
-        <p>
-          <a href="https://github.com/Lidtol/Portfolio"
-            >Repositorio en GitHub</a
-          >
-        </p>
-        <p>
-          <a href="https://lidtol.github.io/Portfolio/"
-            >Versión publicada del portfolio</a
-          >
-        </p>
-      </article>
+      <section id="sobre-mi" class="sobre-mi contenedor">
+        <div class="avatar" aria-hidden="true">
+          <span>LM</span>
+        </div>
+        <div>
+          <p class="antetitulo">Sobre mí</p>
+          <h2>Curiosa por naturaleza, <em>meticulosa</em> por elección.</h2>
+          <p class="suave">
+            Soy Lidia María Espinar Tolstova, estudiante del ciclo superior de
+            Desarrollo de Aplicaciones Web (DAW) y con un grado medio de
+            informática. Me interesa el desarrollo front-end y back-end, y uso
+            este portfolio para mostrar los proyectos y prácticas que realizo
+            durante mis estudios.
+          </p>
+        </div>
+      </section>
 
-      <article aria-labelledby="proyecto-crud">
-        <h3 id="proyecto-crud">Proyecto CRUD: API REST de tareas</h3>
-        <p>
-          API REST de gestión de tareas desarrollada para la asignatura de
-          Desarrollo Web en Entorno Servidor. Permite crear, consultar, filtrar
-          y modificar tareas mediante peticiones HTTP que se prueban con
-          Postman. Es un trabajo en progreso: los datos se guardan en memoria y
-          la validación y el control de errores se van mejorando en cada unidad.
-        </p>
-        <p>
-          <strong>Tecnologías empleadas:</strong> Java, Spring Boot y Maven.
-        </p>
-        <p>
-          <a href="https://github.com/Lidtol/proyecto-Desarrollo-Web-Servidor-"
-            >Repositorio en GitHub</a
-          >
-        </p>
-        <p>
-          <em
-            >Actualmente no dispongo de una demo pública del backend; para
-            probarlo hay que ejecutarlo en local siguiendo el README del
-            repositorio.</em
-          >
-        </p>
-      </article>
+      <section id="competencias" class="contenedor bloque">
+        <h2 class="antetitulo">Competencias</h2>
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <h3>Front-end</h3>
+            <p>HTML5, CSS3 y JavaScript.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Back-end</h3>
+            <p>PHP, Java, Spring Boot y Maven.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Datos y flujo de trabajo</h3>
+            <p>SQL y bases de datos, Git, GitHub y GitHub Actions.</p>
+          </article>
+        </div>
+      </section>
 
-      <h3>Enlaces externos</h3>
-      <ul>
-        <li>
-          <a href="https://github.com/Lidtol">Perfil de GitHub</a>
-        </li>
-        <li>
-          <a href="mailto:lidesptol@alu.edu.gva.es">Dirección de contacto</a>
-        </li>
-      </ul>
-    </section>
+      <section id="proyectos" class="contenedor bloque">
+        <div class="titular-seccion">
+          <h2>Proyectos</h2>
+          <a href="https://github.com/Lidtol">Más en GitHub →</a>
+        </div>
+        <ol class="proyectos">
+          <li class="proyecto">
+            <span class="numero" aria-hidden="true">01</span>
+            <div class="proyecto-texto">
+              <h3>Portfolio personal</h3>
+              <p>
+                Mi presentación como estudiante de DAW, con despliegue continuo
+                a GitHub Pages y una integración continua que valida el HTML,
+                los enlaces, el formato y la calidad con Lighthouse.
+              </p>
+            </div>
+            <div class="proyecto-datos">
+              <p>HTML5 · CSS · GitHub Actions</p>
+              <a href="https://lidtol.github.io/Portfolio/">Ver web ↗</a>
+              <a href="https://github.com/Lidtol/Portfolio">Repositorio ↗</a>
+            </div>
+          </li>
+          <li class="proyecto">
+            <span class="numero" aria-hidden="true">02</span>
+            <div class="proyecto-texto">
+              <h3>API REST de tareas</h3>
+              <p>
+                CRUD para Desarrollo Web en Entorno Servidor: crear, consultar,
+                filtrar y modificar tareas mediante HTTP, probado con Postman.
+                Trabajo en progreso: los datos se guardan en memoria y la
+                validación mejora en cada unidad.
+              </p>
+            </div>
+            <div class="proyecto-datos">
+              <p>Java · Spring Boot · Maven</p>
+              <a
+                href="https://github.com/Lidtol/proyecto-Desarrollo-Web-Servidor-"
+                >Repositorio ↗</a
+              >
+              <p>Sin demo pública: se ejecuta en local</p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-    <p>
-      Documento inicial para verificar la automatización del despliegue
-      continuo.
-    </p>
-    <footer>
+      <section id="contacto" class="contacto contenedor">
+        <svg
+          class="gato gato-grande"
+          width="64"
+          height="52"
+          viewBox="0 0 34 28"
+          aria-hidden="true"
+        >
+          <path d="M3 26V4l9 8h10l9-8v22" />
+          <circle cx="12" cy="18" r="1.6" />
+          <path d="M20 18h4" />
+        </svg>
+        <h2>Di <em>miau</em>.</h2>
+        <p class="suave">O escríbeme, que también funciona.</p>
+        <a class="correo" href="mailto:lidesptol@alu.edu.gva.es"
+          >lidesptol@alu.edu.gva.es</a
+        >
+      </section>
+    </main>
+
+    <footer class="pie contenedor">
       <p>
         &copy; <span id="anio-actual">2026</span> Lidia María Espinar Tolstova
       </p>
+      <p><a href="https://github.com/Lidtol">github.com/Lidtol</a></p>
     </footer>
 
     <script>
